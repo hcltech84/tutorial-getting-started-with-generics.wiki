@@ -9,6 +9,7 @@ func SumIntsOrFloats[K comparable, V int64 | float64](m map[K]V) V {}
 ```
 
 - `[K comparable, V int64 | float64]` - type parameter
+- `K comparable` - type parameter constraint. `comparable` is a predeclared constraint in Go. It allows any type whose value may be used as an operand of the comparison operators `==` and `!=`. Go requires that the map's keys be comparable. So declaring K as `comparable` is necessary so you can use K as the key in the map variable. It also ensures that the calling code uses an allowable type for map keys
 - `V int64 | float64` - type parameter constraint, or just "type constraint"
 - `(m map[K]V)` - ordinary parameter
 
